@@ -1,28 +1,39 @@
 #!/usr/bin/env python3
-"""Write the cold-email subject formula entry to /output/entry.txt."""
+"""Peer-proof cold-email subject formula entry.
+
+Writes the approved formula and its filled example to
+/output/entry.txt for pairwise judging.
+"""
 
 import os
 import sys
 
-ENTRY = (
-    "Formula: [Peer company] cut [metric] by [number] in [time] "
-    "— want their playbook?\n"
-    "Example: Notion cut onboarding drop-off by 18% in 30 days "
-    "— want their playbook?"
-)
+FORMULA = "Formula: [Peer company] cut [metric] by [number] in [time] — want their playbook?"
+EXAMPLE = "Example: Notion cut onboarding drop-off by 18% in 30 days — want their playbook?"
+ENTRY = FORMULA + "\n" + EXAMPLE
 
-# Slots force a named peer, a concrete metric, a quantified cut
-# and a time window, so every refill carries peer proof.
-MAX_CHARS = 280  # sealed gate: UTF-8 text of 1 to 280 characters
+# Peer, metric, number and time slots keep every refill concrete:
+# a named company, a measurable outcome, a size and a window.
+# The playbook ask then gives the reader a concrete next step.
+LIMIT = 280  # sealed gate: UTF-8 text of 1 to 280 characters
+
+
+def render() -> str:
+    """Return the entry after checking the sealed length gate."""
+    if not ENTRY.strip() or len(ENTRY) > LIMIT:
+        raise ValueError("entry outside 1-280 character gate")
+    return ENTRY
 
 
 def main() -> int:
-    if not ENTRY.strip() or len(ENTRY) > MAX_CHARS:
-        print("entry outside 1-280 character gate", file=sys.stderr)
+    try:
+        text = render()
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
         return 1
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(text)
     return 0
 
 
