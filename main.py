@@ -5,14 +5,14 @@ import os
 import sys
 
 ENTRY = (
-    "Formula: [Company]'s [trigger] is leaking [number] [outcome]/month "
-    "— [time] fix?\n"
-    "Example: Acme's new pricing page is leaking 214 trial signups/month "
-    "— 20-minute fix?"
+    "Formula: [Peer company] cut [metric] by [number] in [time] "
+    "— want their playbook?\n"
+    "Example: Notion cut onboarding drop-off by 18% in 30 days "
+    "— want their playbook?"
 )
 
-# Slots force a concrete trigger, a quantified leak and a small
-# time ask, so every refill stays recipient-specific.
+# Slots force a named peer, a concrete metric, a quantified cut
+# and a time window, so every refill carries peer proof.
 MAX_CHARS = 280  # sealed gate: UTF-8 text of 1 to 280 characters
 
 
